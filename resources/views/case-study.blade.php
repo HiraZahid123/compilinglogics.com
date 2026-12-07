@@ -8,6 +8,7 @@
 @php
     $assetUrl = fn (string $path): string => asset($path).(is_file(public_path($path)) ? '?v='.filemtime(public_path($path)) : '');
     $heroImageUrl = $assetUrl($project['image']);
+    $videoUrl = !empty($project['video']) ? $assetUrl($project['video']) : null;
     $chapters = $project['chapters'] ?? [];
     $chaptersPayload = array_map(fn ($c) => [
         'badge' => $c['badge'],
@@ -120,45 +121,70 @@
             </div>
 
             <div class="grid grid-cols-1 items-stretch gap-6 lg:grid-cols-12">
-                <div class="relative flex min-h-[380px] flex-col justify-between overflow-hidden rounded-sm border border-[#2B2F40] bg-black text-white lg:col-span-8">
-                    <img
-                        id="demo-preview-img"
-                        src="{{ $assetUrl($chapters[0]['image']) }}"
-                        alt="{{ $project['name'] }} live product walkthrough"
-                        class="absolute inset-0 size-full object-cover object-top transition-opacity duration-300"
-                    >
-                    <div class="pointer-events-none absolute inset-0 bg-gradient-to-t from-black/95 via-black/25 to-black/60"></div>
-
-                    <div class="relative z-10 flex items-center justify-between gap-4 p-5 sm:p-6">
-                        <span id="demo-chapter-badge" class="rounded-sm bg-eccentric-blue px-2.5 py-1 font-label text-[11px] tracking-[0.15em] text-white uppercase">
-                            {{ $chapters[0]['badge'] }}
-                        </span>
-                        <span id="demo-timecode" class="rounded-sm border border-[#2B2F40] bg-black/85 px-2.5 py-1 font-label text-xs text-white tabular-nums">
-                            {{ $chapters[0]['timecode'] }}
-                        </span>
-                    </div>
-
-                    <div class="relative z-10 flex justify-center py-6">
-                        <button
-                            id="demo-play-btn"
-                            type="button"
-                            class="inline-flex cursor-pointer items-center gap-2 rounded-sm bg-eccentric-blue px-6 py-3 font-label text-xs tracking-[0.06em] text-white uppercase shadow-lg transition-colors hover:bg-[#002388]"
-                        >
-                            <span id="demo-play-icon" class="material-symbols-outlined text-[22px]" aria-hidden="true">play_arrow</span>
-                            <span id="demo-play-label">Auto-Cycle Screens</span>
-                        </button>
-                    </div>
-
-                    <div class="relative z-10 flex flex-col gap-3 border-t border-[#2B2F40] bg-black/85 p-5 backdrop-blur-xs sm:p-6">
-                        <div class="h-1.5 overflow-hidden rounded-sm bg-[#2B2F40]">
-                            <div id="demo-progress" class="h-full bg-eccentric-blue transition-all duration-300" style="width: {{ $chapters[0]['progress'] }}"></div>
+                @if ($videoUrl)
+                    <div class="relative flex min-h-[380px] flex-col justify-between overflow-hidden rounded-sm border border-[#2B2F40] bg-black text-white lg:col-span-8">
+                        <div class="flex items-center justify-between gap-4 border-b border-[#2B2F40] bg-[#181B26] px-5 py-3">
+                            <span id="demo-chapter-badge" class="rounded-sm bg-eccentric-blue px-2.5 py-1 font-label text-[11px] tracking-[0.15em] text-white uppercase">
+                                {{ $chapters[0]['badge'] }}
+                            </span>
+                            <span class="font-label text-[11px] tracking-[0.15em] text-[#DDE1FF] uppercase">HD VIDEO WALKTHROUGH</span>
                         </div>
-                        <div class="flex flex-wrap items-center justify-between gap-3">
+                        <div class="relative flex flex-1 items-center justify-center bg-black">
+                            <video
+                                src="{{ $videoUrl }}"
+                                poster="{{ $heroImageUrl }}"
+                                controls
+                                playsinline
+                                preload="metadata"
+                                class="aspect-video w-full bg-black object-contain"
+                            ></video>
+                        </div>
+                        <div class="flex flex-wrap items-center justify-between gap-3 border-t border-[#2B2F40] bg-[#11131B] px-5 py-3.5">
                             <span id="demo-caption" class="font-body text-sm text-white">{{ $chapters[0]['caption'] }}</span>
-                            <span class="font-label text-[11px] tracking-[0.15em] text-[#DDE1FF] uppercase">PRODUCT PREVIEW</span>
+                            <span id="demo-timecode" class="font-label text-[11px] tracking-[0.12em] text-[#B8BCCB] uppercase tabular-nums">{{ $project['name'] }} Demo</span>
                         </div>
                     </div>
-                </div>
+                @else
+                    <div class="relative flex min-h-[380px] flex-col justify-between overflow-hidden rounded-sm border border-[#2B2F40] bg-black text-white lg:col-span-8">
+                        <img
+                            id="demo-preview-img"
+                            src="{{ $assetUrl($chapters[0]['image']) }}"
+                            alt="{{ $project['name'] }} live product walkthrough"
+                            class="absolute inset-0 size-full object-cover object-top transition-opacity duration-300"
+                        >
+                        <div class="pointer-events-none absolute inset-0 bg-gradient-to-t from-black/95 via-black/25 to-black/60"></div>
+
+                        <div class="relative z-10 flex items-center justify-between gap-4 p-5 sm:p-6">
+                            <span id="demo-chapter-badge" class="rounded-sm bg-eccentric-blue px-2.5 py-1 font-label text-[11px] tracking-[0.15em] text-white uppercase">
+                                {{ $chapters[0]['badge'] }}
+                            </span>
+                            <span id="demo-timecode" class="rounded-sm border border-[#2B2F40] bg-black/85 px-2.5 py-1 font-label text-xs text-white tabular-nums">
+                                {{ $chapters[0]['timecode'] }}
+                            </span>
+                        </div>
+
+                        <div class="relative z-10 flex justify-center py-6">
+                            <button
+                                id="demo-play-btn"
+                                type="button"
+                                class="inline-flex cursor-pointer items-center gap-2 rounded-sm bg-eccentric-blue px-6 py-3 font-label text-xs tracking-[0.06em] text-white uppercase shadow-lg transition-colors hover:bg-[#002388]"
+                            >
+                                <span id="demo-play-icon" class="material-symbols-outlined text-[22px]" aria-hidden="true">play_arrow</span>
+                                <span id="demo-play-label">Auto-Cycle Screens</span>
+                            </button>
+                        </div>
+
+                        <div class="relative z-10 flex flex-col gap-3 border-t border-[#2B2F40] bg-black/85 p-5 backdrop-blur-xs sm:p-6">
+                            <div class="h-1.5 overflow-hidden rounded-sm bg-[#2B2F40]">
+                                <div id="demo-progress" class="h-full bg-eccentric-blue transition-all duration-300" style="width: {{ $chapters[0]['progress'] }}"></div>
+                            </div>
+                            <div class="flex flex-wrap items-center justify-between gap-3">
+                                <span id="demo-caption" class="font-body text-sm text-white">{{ $chapters[0]['caption'] }}</span>
+                                <span class="font-label text-[11px] tracking-[0.15em] text-[#DDE1FF] uppercase">PRODUCT PREVIEW</span>
+                            </div>
+                        </div>
+                    </div>
+                @endif
 
                 <div class="flex flex-col justify-between gap-4 lg:col-span-4">
                     @foreach ($chapters as $chapter)
