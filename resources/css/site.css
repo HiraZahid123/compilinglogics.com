@@ -1,0 +1,410 @@
+@import 'tailwindcss' source(none);
+
+.modular-grid-bg {
+    background-image:
+        linear-gradient(to right, rgba(213, 216, 228, 0.35) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(213, 216, 228, 0.35) 1px, transparent 1px);
+    background-size: 48px 48px;
+}
+
+.material-symbols-outlined {
+    display: inline-block;
+    width: 1em;
+    height: 1em;
+    overflow: hidden;
+    direction: ltr;
+    line-height: 1;
+    white-space: nowrap;
+    vertical-align: middle;
+}
+
+@source '../views';
+@source '../js/site.js';
+@source '../js/booking-widget.js';
+
+@theme {
+    --font-electrolize: 'Electrolize', ui-sans-serif, system-ui, sans-serif;
+    --font-headline: 'Electrolize', ui-sans-serif, system-ui, sans-serif;
+    --font-title: 'Electrolize', ui-sans-serif, system-ui, sans-serif;
+    --font-body: 'Electrolize', ui-sans-serif, system-ui, sans-serif;
+    --font-label: 'Electrolize', ui-sans-serif, system-ui, sans-serif;
+    --font-space: 'Space Grotesk', ui-sans-serif, system-ui, sans-serif;
+    --font-lato: 'Lato', ui-sans-serif, system-ui, sans-serif;
+
+    --color-header: #f7f7f8;
+    --color-grey: #6b6b70;
+    --color-eccentric-blue: #0049fd;
+    --color-on-brand: #f5f5f5;
+
+    /* Stitch design tokens (colours and type scale from the Stitch exports). */
+    --color-gray-subtle: #f5f5f7;
+    --color-deep-black: #000000;
+    --color-pure-white: #ffffff;
+    --color-technical-gray: #808080;
+    --color-gray-border: #e5e5e5;
+    --color-secondary: #5e5e5e;
+    --color-secondary-fixed-dim: #c6c6c6;
+    --color-on-surface: #1b1c1c;
+    --color-surface-container-low: #f5f3f3;
+    --color-surface-container: #efeded;
+    --color-inverse-surface: #303031;
+
+    --font-display-lg: var(--font-space);
+    --font-headline-lg: var(--font-space);
+    --font-headline-md: var(--font-space);
+    --font-headline-sm: var(--font-space);
+    --font-body-lg: var(--font-space);
+    --font-body-md: var(--font-space);
+    --font-body-sm: var(--font-space);
+    --font-label-md: var(--font-space);
+    --font-label-sm: var(--font-space);
+
+    --text-display-lg: 4rem;
+    --text-display-lg--line-height: 4.5rem;
+    --text-display-lg--letter-spacing: -0.04em;
+    --text-display-lg-mobile: 2.5rem;
+    --text-display-lg-mobile--line-height: 3rem;
+    --text-display-lg-mobile--letter-spacing: -0.02em;
+    --text-headline-lg: 2.25rem;
+    --text-headline-lg--line-height: 2.75rem;
+    --text-headline-lg--letter-spacing: -0.02em;
+    --text-headline-lg-mobile: 1.75rem;
+    --text-headline-lg-mobile--line-height: 2.25rem;
+    --text-headline-lg-mobile--letter-spacing: -0.01em;
+    --text-headline-md: 1.5rem;
+    --text-headline-md--line-height: 2rem;
+    --text-headline-md--letter-spacing: -0.01em;
+    --text-headline-sm: 1.25rem;
+    --text-headline-sm--line-height: 1.75rem;
+    --text-headline-sm--letter-spacing: 0em;
+    --text-body-lg: 1.125rem;
+    --text-body-lg--line-height: 1.75rem;
+    --text-body-lg--letter-spacing: 0em;
+    --text-body-md: 1rem;
+    --text-body-md--line-height: 1.5rem;
+    --text-body-md--letter-spacing: 0.01em;
+    --text-body-sm: 0.875rem;
+    --text-body-sm--line-height: 1.25rem;
+    --text-body-sm--letter-spacing: 0.01em;
+    --text-label-md: 0.75rem;
+    --text-label-md--line-height: 1rem;
+    --text-label-md--letter-spacing: 0.08em;
+    --text-label-sm: 0.625rem;
+    --text-label-sm--line-height: 0.875rem;
+    --text-label-sm--letter-spacing: 0.12em;
+
+    --color-booking-accent: #a44756;
+    --color-booking-border: #cfd6e5;
+    --color-booking-step-border: #edeff5;
+}
+
+/*
+ * Image hover effects: wrap an image or video in .image-hover to zoom it
+ * gently on hover/keyboard focus. Add .image-hover-subtle for large banner
+ * images and .image-hover-lift for clickable cards.
+ */
+.image-hover {
+    overflow: hidden;
+}
+
+.image-hover :is(img, video) {
+    transition:
+        transform 0.7s cubic-bezier(0.22, 0.61, 0.36, 1),
+        filter 0.7s ease;
+}
+
+.image-hover:is(:hover, :focus-visible) :is(img, video) {
+    transform: scale(var(--image-hover-scale, 1.06));
+    filter: brightness(1.08);
+}
+
+.image-hover-subtle {
+    --image-hover-scale: 1.025;
+}
+
+.image-hover-lift {
+    transition:
+        transform 0.4s cubic-bezier(0.22, 0.61, 0.36, 1),
+        box-shadow 0.4s ease;
+}
+
+.image-hover-lift:is(:hover, :focus-visible) {
+    transform: translateY(-6px);
+    box-shadow: 0 18px 40px rgb(0 20 70 / 0.22);
+}
+
+/*
+ * Scroll reveal: elements marked [data-reveal] fade up as they enter the
+ * viewport. Only active once site.js adds .reveal-ready, so content stays
+ * visible without JavaScript. Children of [data-reveal-stagger] cascade.
+ */
+.reveal-ready [data-reveal] {
+    opacity: 0;
+    transform: translateY(40px);
+    transition:
+        opacity 0.8s ease,
+        transform 0.8s cubic-bezier(0.22, 0.61, 0.36, 1);
+}
+
+.reveal-ready [data-reveal].is-revealed {
+    opacity: 1;
+    transform: none;
+}
+
+.reveal-ready [data-reveal-stagger] > [data-reveal]:nth-child(3n + 2) {
+    transition-delay: 0.12s;
+}
+
+.reveal-ready [data-reveal-stagger] > [data-reveal]:nth-child(3n + 3) {
+    transition-delay: 0.24s;
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .image-hover :is(img, video),
+    .image-hover-lift {
+        transition: none;
+    }
+
+    .image-hover:is(:hover, :focus-visible) :is(img, video),
+    .image-hover-lift:is(:hover, :focus-visible) {
+        transform: none;
+    }
+}
+
+/*
+ * Type scale of the landing page design (Home, Services). Named lp-* because the
+ * design's own token names clash with the Stitch tokens in @theme above.
+ */
+@utility lp-display {
+    font-size: 32px;
+    line-height: 36px;
+    letter-spacing: -0.01em;
+
+    @media (width >= 64rem) {
+        font-size: 48px;
+        line-height: 53px;
+        letter-spacing: -0.02em;
+    }
+}
+
+@utility lp-headline-lg {
+    font-size: 28px;
+    line-height: 34px;
+
+    @media (width >= 64rem) {
+        font-size: 36px;
+        line-height: 43px;
+        letter-spacing: -0.01em;
+    }
+}
+
+@utility lp-headline-lg-fixed {
+    font-size: 36px;
+    line-height: 43px;
+    letter-spacing: -0.01em;
+}
+
+@utility lp-headline-md {
+    font-size: 24px;
+    line-height: 31px;
+}
+
+@utility lp-title {
+    font-size: 18px;
+    line-height: 25px;
+}
+
+@utility lp-body-lg {
+    font-size: 16px;
+    line-height: 26px;
+}
+
+@utility lp-body {
+    font-size: 14px;
+    line-height: 21px;
+}
+
+@utility lp-label-lg {
+    font-size: 14px;
+    line-height: 20px;
+    letter-spacing: 0.03em;
+}
+
+@utility lp-label-md {
+    font-size: 12px;
+    line-height: 17px;
+    letter-spacing: 0.05em;
+}
+
+@utility lp-label-sm {
+    font-size: 11px;
+    line-height: 14px;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+}
+
+/* Home page process section: faint modular grid from the landing page design. */
+.modular-grid-bg {
+    background-image:
+        linear-gradient(to right, rgb(213 216 228 / 0.35) 1px, transparent 1px),
+        linear-gradient(to bottom, rgb(213 216 228 / 0.35) 1px, transparent 1px);
+    background-size: 48px 48px;
+}
+
+/* Work page custom styles from brand guideline */
+.hero-grid-bg {
+    background-image:
+        linear-gradient(rgba(0, 0, 0, 0.05) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(0, 0, 0, 0.05) 1px, transparent 1px);
+    background-size: 48px 48px;
+    -webkit-mask-image: linear-gradient(to bottom, #000 65%, transparent 100%);
+    mask-image: linear-gradient(to bottom, #000 65%, transparent 100%);
+}
+
+.cta-grid-bg {
+    background-image:
+        linear-gradient(rgba(0, 0, 0, 0.06) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(0, 0, 0, 0.06) 1px, transparent 1px);
+    background-size: 48px 48px;
+}
+
+@keyframes termBlink {
+    0%, 100% { opacity: 1; }
+    50% { opacity: 0; }
+}
+
+.cursor-blink {
+    display: inline-block;
+    width: 9px;
+    height: 16px;
+    background: #ffffff;
+    vertical-align: -2px;
+    animation: termBlink 1s steps(1) infinite;
+}
+
+.stat-accent {
+    position: relative;
+}
+
+.stat-accent::before {
+    content: "";
+    position: absolute;
+    left: -1px;
+    top: -1px;
+    width: 28px;
+    height: 4px;
+    background: var(--color-eccentric-blue);
+}
+
+@keyframes marqueeSlide {
+    0% { transform: translateX(0); }
+    100% { transform: translateX(-50%); }
+}
+
+.marquee-track {
+    display: inline-flex;
+    gap: 40px;
+    animation: marqueeSlide 35s linear infinite;
+}
+
+.marquee-track:hover {
+    animation-play-state: paused;
+}
+
+.marquee-stroke {
+    color: transparent;
+    -webkit-text-stroke: 1px rgba(255, 255, 255, 0.6);
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .cursor-blink,
+    .marquee-track {
+        animation: none;
+    }
+}
+
+/*
+ * Services page reading-progress bar, driven by --scroll-progress from site.js.
+ */
+.services-progress {
+    position: fixed;
+    inset: 0 auto auto 0;
+    z-index: 50;
+    height: 4px;
+    width: 100%;
+    background: var(--color-eccentric-blue);
+    transform: scaleX(var(--scroll-progress, 0));
+    transform-origin: left;
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .services-progress {
+        display: none;
+    }
+}
+
+/*
+ * Masked grid backdrop, used behind the Work page hero.
+ */
+.services-hero::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    background-image:
+        linear-gradient(rgb(0 0 0 / 0.05) 1px, transparent 1px),
+        linear-gradient(90deg, rgb(0 0 0 / 0.05) 1px, transparent 1px);
+    background-size: 48px 48px;
+    mask-image: linear-gradient(to bottom, #000 50%, transparent);
+}
+
+/*
+ * Work page testimonials: placeholder video poster grid and the fade-in
+ * used when the All / Video / Written filter changes.
+ */
+.testimonial-poster {
+    background-color: #f4f4f4;
+    background-image:
+        linear-gradient(rgb(0 0 0 / 0.07) 1px, transparent 1px),
+        linear-gradient(90deg, rgb(0 0 0 / 0.07) 1px, transparent 1px);
+    background-size: 48px 48px;
+}
+
+.testimonial-item.is-filtered-in {
+    animation: testimonial-in 0.45s both;
+}
+
+@keyframes testimonial-in {
+    from {
+        opacity: 0;
+        transform: translateY(14px);
+    }
+
+    to {
+        opacity: 1;
+        transform: none;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .testimonial-item.is-filtered-in {
+        animation: none;
+    }
+}
+
+/*
+ * Work page showroom: grid stage behind the project window and the
+ * outlined project count in the closing band.
+ */
+.showroom-stage {
+    background-color: #f6f6f6;
+    background-image:
+        linear-gradient(rgb(0 0 0 / 0.05) 1px, transparent 1px),
+        linear-gradient(90deg, rgb(0 0 0 / 0.05) 1px, transparent 1px);
+    background-size: 48px 48px;
+}
+
+.showroom-big-count {
+    color: transparent;
+    -webkit-text-stroke: 1.5px rgb(255 255 255 / 0.5);
+}
