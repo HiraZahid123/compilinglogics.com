@@ -297,18 +297,13 @@
 
             <div id="portfolio-grid" class="grid grid-cols-1 items-stretch gap-6 md:grid-cols-2 lg:grid-cols-3">
                 @foreach ($portfolioProjects as $project)
-                    <article data-industry="{{ $project['industry'] }}" class="portfolio-card group flex flex-col justify-between overflow-hidden rounded-sm border border-[#D5D8E4] bg-white transition-colors hover:border-eccentric-blue">
-                        <a href="{{ route('case-study', $project['slug']) }}" class="block aspect-[16/10] w-full overflow-hidden border-b border-[#D5D8E4] bg-black">
-                            <img src="{{ $versionedAsset($project['image']) }}" alt="{{ $project['name'] }} preview" loading="lazy" class="size-full object-cover object-top transition-transform duration-500 group-hover:scale-[1.03]">
-                        </a>
-                        <div class="flex flex-1 flex-col justify-between gap-6 p-6">
-                            <div class="flex flex-col gap-4">
-                                <div class="flex items-center justify-between gap-2"><span class="font-label text-[11px] tracking-[0.15em] text-eccentric-blue uppercase">{{ $project['label'] }}</span><span class="rounded-sm bg-[#EDF1FF] px-2 py-1 font-label text-xs text-[#002388]">{{ $project['metric'] }}</span></div>
-                                <h3 class="font-headline text-2xl text-black"><a href="{{ route('case-study', $project['slug']) }}" class="transition-colors hover:text-eccentric-blue">{{ $project['name'] }}</a></h3>
-                                <p class="font-body text-sm leading-[21px] text-[#454651]">{{ $project['text'] }}</p>
-                            </div>
-                            <div class="flex flex-col gap-4 border-t border-[#D5D8E4] pt-4"><div class="flex flex-wrap gap-2">@foreach (array_slice($project['stack'], 0, 3) as $technology)<span class="rounded-sm border border-[#D5D8E4] bg-[#F8F9FC] px-2 py-1 font-label text-xs text-black">{{ $technology }}</span>@endforeach</div><a href="{{ route('case-study', $project['slug']) }}" class="inline-flex items-center gap-2 font-label text-xs text-eccentric-blue hover:underline">View Case Study <span class="material-symbols-outlined text-[16px]">arrow_forward</span></a></div>
+                    <article data-industry="{{ $project['industry'] }}" class="portfolio-card flex flex-col justify-between gap-6 rounded-sm border border-[#D5D8E4] bg-white p-6 transition-colors hover:border-eccentric-blue">
+                        <div class="flex flex-col gap-4">
+                            <div class="flex items-center justify-between gap-2"><span class="font-label text-[11px] tracking-[0.15em] text-eccentric-blue uppercase">{{ $project['label'] }}</span><span class="rounded-sm bg-[#EDF1FF] px-2 py-1 font-label text-xs text-[#002388]">{{ $project['metric'] }}</span></div>
+                            <h3 class="font-headline text-2xl text-black"><a href="{{ route('case-study', $project['slug']) }}" class="transition-colors hover:text-eccentric-blue">{{ $project['name'] }}</a></h3>
+                            <p class="font-body text-sm leading-[21px] text-[#454651]">{{ $project['text'] }}</p>
                         </div>
+                        <div class="flex flex-col gap-4 border-t border-[#D5D8E4] pt-4"><div class="flex flex-wrap gap-2">@foreach (array_slice($project['stack'], 0, 3) as $technology)<span class="rounded-sm border border-[#D5D8E4] bg-[#F8F9FC] px-2 py-1 font-label text-xs text-black">{{ $technology }}</span>@endforeach</div><a href="{{ route('case-study', $project['slug']) }}" class="inline-flex items-center gap-2 font-label text-xs text-eccentric-blue hover:underline">View Case Study <span class="material-symbols-outlined text-[16px]">arrow_forward</span></a></div>
                     </article>
                 @endforeach
             </div>

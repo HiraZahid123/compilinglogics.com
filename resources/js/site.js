@@ -624,3 +624,74 @@ if (caseStudyModal) {
     });
 }
 
+
+// Home page review slider: arrows, dots, swipe and a gentle autoplay that pauses on hover/focus.
+const reviewSlider = document.querySelector('[data-review-slider]');
+
+if (reviewSlider) {
+    const track = reviewSlider.querySelector('[data-review-track]');
+    const slides = [...reviewSlider.querySelectorAll('[data-review-slide]')];
+    const dots = [...document.querySelectorAll('[data-review-dot]')];
+    const prevButton = document.querySelector('[data-review-prev]');
+    const nextButton = document.querySelector('[data-review-next]');
+    let current = 0;
+    let timer = null;
+
+    const goTo = (index) => {
+        current = (index + slides.length) % slides.length;
+        track.style.transform = `translateX(-${current * 100}%)`;
+
+        slides.forEach((slide, i) => slide.setAttribute('aria-hidden', String(i !== current)));
+        dots.forEach((dot, i) => {
+            const active = i === current;
+            dot.classList.toggle('w-8', active);
+            dot.classList.toggle('bg-eccentric-blue', active);
+            dot.classList.toggle('w-2', !active);
+            dot.classList.toggle('bg-[#D5D8E4]', !active);
+            active ? dot.setAttribute('aria-current', 'true') : dot.removeAttribute('aria-current');
+        });
+    };
+
+    const stop = () => {
+        clearInterval(timer);
+        timer = null;
+    };
+
+    const start = () => {
+        if (prefersReducedMotion || slides.length < 2) {
+            return;
+        }
+
+        stop();
+        timer = setInterval(() => goTo(current + 1), 6000);
+    };
+
+    prevButton?.addEventListener('click', () => { goTo(current - 1); start(); });
+    nextButton?.addEventListener('click', () => { goTo(current + 1); start(); });
+    dots.forEach((dot, i) => dot.addEventListener('click', () => { goTo(i); start(); }));
+
+    reviewSlider.addEventListener('mouseenter', stop);
+    reviewSlider.addEventListener('mouseleave', start);
+    reviewSlider.addEventListener('focusin', stop);
+    reviewSlider.addEventListener('focusout', start);
+
+    let touchStartX = null;
+
+    reviewSlider.addEventListener('touchstart', (event) => { touchStartX = event.touches[0].clientX; stop(); }, { passive: true });
+    reviewSlider.addEventListener('touchend', (event) => {
+        if (touchStartX === null) {
+            return;
+        }
+
+        const deltaX = event.changedTouches[0].clientX - touchStartX;
+
+        if (Math.abs(deltaX) > 40) {
+            goTo(current + (deltaX < 0 ? 1 : -1));
+        }
+
+        touchStartX = null;
+        start();
+    });
+
+    start();
+}

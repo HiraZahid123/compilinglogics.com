@@ -75,7 +75,8 @@
 
     $featuredReview = ['name' => 'Lou', 'country' => 'USA', 'quote' => 'Hira is one of the strongest freelancers I’ve worked with. She moves quickly, understands the objective without over-explanation, and consistently delivers high-quality work. Communication is clear, timelines are met, and she steps up when things get complex. She also improves what you ask for, not just executes it. Most importantly, she’s reliable. When she commits to something, it gets done.'];
 
-    $reviews = [
+    $allReviews = [
+        $featuredReview,
         ['name' => 'Amanda', 'country' => 'Australia', 'quote' => 'Hira and her team were wonderful to work with and the project was completed to my (fairly exacting!) standards on time with no issues whatsoever. I recommend Hira without reservation.'],
         ['name' => 'Eduardo', 'country' => 'USA', 'quote' => 'Hira is a top performer. Exceptional programmer with sharp problem-solving skills and clean, efficient code. A true asset to any dev team, highly recommended! She has great communication skills and solves issues promptly. Would definitely hire her again!'],
     ];
@@ -260,7 +261,10 @@
 
                 <div class="lg:col-span-6">
                     <div class="relative rounded border border-[#D5D8E4] bg-[#F8F9FC] p-2">
-                        <img src="{{ asset('images/home/why-compiling-logics.jpg') }}" alt="Compiling Logics mobile and desktop analytics build" width="1200" height="675" loading="lazy" class="h-96 w-full rounded-[2px] object-cover">
+                        <div class="relative overflow-hidden rounded-[2px]">
+                            <img src="{{ asset('images/home/why-compiling-logics.jpg') }}" alt="Compiling Logics mobile and desktop analytics build" width="1200" height="675" loading="lazy" class="h-96 w-full object-cover">
+                            <div class="pointer-events-none absolute inset-0 bg-linear-to-b from-black/55 via-[#001A52]/55 to-black/70" aria-hidden="true"></div>
+                        </div>
                         <div class="mt-2 flex items-center justify-between rounded-[2px] border border-[#D5D8E4] bg-white p-4">
                             <div class="flex items-center gap-2"><span class="inline-block size-2 bg-eccentric-blue"></span><span class="lp-label-md">Continuous Delivery Pipeline</span></div>
                             <span class="lp-label-md text-eccentric-blue tabular-nums">100% Transparent</span>
@@ -399,41 +403,41 @@
                         <span class="lp-label-sm text-eccentric-blue">Client Testimonials</span>
                         <h2 id="home-testimonials-heading" class="lp-headline-lg">What Our <span class="text-eccentric-blue">Clients Say</span></h2>
                     </div>
-                    <a href="{{ route('work') }}#testimonials" class="lp-label-lg inline-flex items-center gap-2 rounded border border-[#D5D8E4] bg-white px-4 py-2.5 transition-colors duration-[120ms] hover:border-eccentric-blue hover:text-eccentric-blue">All Reviews <x-landing-icon name="arrow_forward" class="size-[18px] shrink-0" /></a>
+                    <div class="flex items-center gap-3">
+                        <button type="button" class="inline-flex size-11 cursor-pointer items-center justify-center rounded border border-[#D5D8E4] bg-white transition-colors duration-[120ms] hover:border-eccentric-blue hover:text-eccentric-blue" data-review-prev aria-label="Previous review"><x-landing-icon name="arrow_forward" class="size-[18px] shrink-0 rotate-180" /></button>
+                        <button type="button" class="inline-flex size-11 cursor-pointer items-center justify-center rounded border border-[#D5D8E4] bg-white transition-colors duration-[120ms] hover:border-eccentric-blue hover:text-eccentric-blue" data-review-next aria-label="Next review"><x-landing-icon name="arrow_forward" class="size-[18px] shrink-0" /></button>
+                        <a href="{{ route('work') }}#testimonials" class="lp-label-lg inline-flex items-center gap-2 rounded border border-[#D5D8E4] bg-white px-4 py-2.5 transition-colors duration-[120ms] hover:border-eccentric-blue hover:text-eccentric-blue">All Reviews <x-landing-icon name="arrow_forward" class="size-[18px] shrink-0" /></a>
+                    </div>
                 </div>
 
-                <div class="grid grid-cols-1 items-stretch gap-6 lg:grid-cols-12">
-                    <figure class="relative m-0 flex min-h-[360px] flex-col justify-between overflow-hidden rounded border border-[#D5D8E4] bg-black text-white lg:col-span-7">
-                        <img src="{{ asset('images/about/team.webp') }}" alt="" aria-hidden="true" width="1200" height="443" loading="lazy" class="absolute inset-0 size-full object-cover object-center opacity-40">
-                        <div class="absolute inset-0 bg-linear-to-t from-black/95 via-black/70 to-black/60" aria-hidden="true"></div>
+                {{-- Review slider: every review uses the featured dark card style. site.js drives it. --}}
+                <div class="relative overflow-hidden rounded border border-[#D5D8E4] bg-black text-white" data-review-slider aria-roledescription="carousel" aria-label="Client reviews">
+                    <img src="{{ asset('images/about/team.webp') }}" alt="" aria-hidden="true" width="1200" height="443" loading="lazy" class="absolute inset-0 size-full object-cover object-center opacity-40">
+                    <div class="absolute inset-0 bg-linear-to-t from-black/95 via-black/70 to-black/60" aria-hidden="true"></div>
 
-                        <div class="relative z-10 flex items-center justify-between p-6">
-                            <span class="lp-label-sm rounded-[2px] bg-eccentric-blue px-2.5 py-1">Client Story // Featured</span>
-                            <span class="lp-label-md rounded-[2px] border border-[#2B2F40] bg-black/80 px-2.5 py-1">{{ $featuredReview['country'] }}</span>
-                        </div>
+                    <div class="relative z-10 flex transition-transform duration-500 ease-out motion-reduce:transition-none" data-review-track>
+                        @foreach ($allReviews as $review)
+                            <figure class="m-0 flex min-h-[360px] w-full shrink-0 flex-col justify-between" role="group" aria-roledescription="slide" aria-label="Review {{ $loop->iteration }} of {{ $loop->count }}" @unless ($loop->first) aria-hidden="true" @endunless data-review-slide>
+                                <div class="flex items-center justify-between p-6">
+                                    <span class="lp-label-sm rounded-[2px] bg-eccentric-blue px-2.5 py-1">Client Story // {{ str_pad($loop->iteration, 2, '0', STR_PAD_LEFT) }}</span>
+                                    <span class="lp-label-md rounded-[2px] border border-[#2B2F40] bg-black/80 px-2.5 py-1">{{ $review['country'] }}</span>
+                                </div>
 
-                        <blockquote class="lp-title relative z-10 m-0 px-6 py-4 text-pretty">“{{ $featuredReview['quote'] }}”</blockquote>
+                                <blockquote class="lp-title m-0 max-w-4xl px-6 py-4 text-pretty">“{{ $review['quote'] }}”</blockquote>
 
-                        <figcaption class="relative z-10 flex flex-wrap items-end justify-between gap-4 border-t border-[#2B2F40] p-6">
-                            <span class="lp-title">{{ $featuredReview['name'] }} <span class="lp-label-md text-[#B8BCCB]">— {{ $featuredReview['country'] }}</span></span>
-                            <span class="lp-label-sm text-[#DDE1FF]">Verified client review</span>
-                        </figcaption>
-                    </figure>
-
-                    <div class="flex flex-col justify-between gap-6 lg:col-span-5">
-                        @foreach ($reviews as $review)
-                            <figure class="m-0 flex flex-1 flex-col justify-between gap-4 rounded border border-[#D5D8E4] bg-[#F8F9FC] p-6">
-                                <blockquote class="lp-body m-0">“{{ $review['quote'] }}”</blockquote>
-                                <figcaption class="flex items-center justify-between border-t border-[#D5D8E4] pt-2">
-                                    <span class="flex flex-col">
-                                        <span class="lp-title">{{ $review['name'] }}</span>
-                                        <span class="lp-label-md text-[#454651]">{{ $review['country'] }}</span>
-                                    </span>
-                                    <span class="lp-label-sm text-eccentric-blue">Client</span>
+                                <figcaption class="flex flex-wrap items-end justify-between gap-4 border-t border-[#2B2F40] p-6">
+                                    <span class="lp-title">{{ $review['name'] }} <span class="lp-label-md text-[#B8BCCB]">— {{ $review['country'] }}</span></span>
+                                    <span class="lp-label-sm text-[#DDE1FF]">Verified client review</span>
                                 </figcaption>
                             </figure>
                         @endforeach
                     </div>
+                </div>
+
+                <div class="flex items-center justify-center gap-2" data-review-dots>
+                    @foreach ($allReviews as $review)
+                        <button type="button" @class(['h-2 cursor-pointer rounded-full transition-all duration-300', 'w-8 bg-eccentric-blue' => $loop->first, 'w-2 bg-[#D5D8E4]' => ! $loop->first]) aria-label="Show review {{ $loop->iteration }}" @if ($loop->first) aria-current="true" @endif data-review-dot></button>
+                    @endforeach
                 </div>
             </div>
         </section>
