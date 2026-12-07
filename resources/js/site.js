@@ -54,6 +54,9 @@ if (homeAudio instanceof HTMLAudioElement && homeAudioToggle instanceof HTMLButt
     homeAudio.muted = false;
     homeAudio.volume = 0.3;
 
+    let userPaused = false;
+    let interactionListenersAttached = false;
+
     const updateAudioControl = () => {
         const isPlaying = !homeAudio.paused && !homeAudio.muted;
         homeAudioToggle.setAttribute('aria-pressed', String(isPlaying));
@@ -65,37 +68,86 @@ if (homeAudio instanceof HTMLAudioElement && homeAudioToggle instanceof HTMLButt
         }
     };
 
+    const interactionEvents = ['pointerdown', 'keydown', 'touchstart'];
+
+    const removeInteractionUnlock = () => {
+        if (!interactionListenersAttached) return;
+        interactionListenersAttached = false;
+        interactionEvents.forEach((eventName) => {
+            window.removeEventListener(eventName, handleFirstInteraction, true);
+        });
+    };
+
+    const attemptAutoplay = async () => {
+        if (userPaused || (!homeAudio.paused && !homeAudio.muted)) {
+            removeInteractionUnlock();
+            return true;
+        }
+
+        homeAudio.muted = false;
+        homeAudio.volume = 0.3;
+
+        try {
+            await homeAudio.play();
+            removeInteractionUnlock();
+            updateAudioControl();
+            return true;
+        } catch {
+            homeAudio.muted = true;
+            updateAudioControl();
+            return false;
+        }
+    };
+
+    const handleFirstInteraction = (event) => {
+        if (userPaused || homeAudioToggle.contains(event.target)) {
+            return;
+        }
+        attemptAutoplay();
+    };
+
+    const attachInteractionUnlock = () => {
+        if (interactionListenersAttached || userPaused) return;
+        interactionListenersAttached = true;
+        interactionEvents.forEach((eventName) => {
+            window.addEventListener(eventName, handleFirstInteraction, { capture: true, passive: true });
+        });
+    };
+
     homeAudio.addEventListener('play', updateAudioControl);
     homeAudio.addEventListener('pause', updateAudioControl);
     homeAudio.addEventListener('volumechange', updateAudioControl);
     updateAudioControl();
 
-    let autoplayTimeout;
-    const scheduleAutoplay = () => {
-        autoplayTimeout = window.setTimeout(() => {
-            homeAudioToggle.click();
-        }, 5000);
+    const startAudioOnLoad = async () => {
+        const started = await attemptAutoplay();
+        if (!started) {
+            attachInteractionUnlock();
+        }
     };
 
     if (document.readyState === 'complete') {
-        scheduleAutoplay();
+        startAudioOnLoad();
     } else {
-        window.addEventListener('load', scheduleAutoplay, { once: true });
+        startAudioOnLoad();
+        window.addEventListener('load', startAudioOnLoad, { once: true });
     }
 
     homeAudioToggle.addEventListener('click', async () => {
-        window.clearTimeout(autoplayTimeout);
-
         if (homeAudio.paused || homeAudio.muted) {
+            userPaused = false;
             homeAudio.muted = false;
 
             try {
                 await homeAudio.play();
+                removeInteractionUnlock();
             } catch {
                 homeAudio.muted = true;
                 updateAudioControl();
             }
         } else {
+            userPaused = true;
+            removeInteractionUnlock();
             homeAudio.pause();
             homeAudio.muted = true;
         }

@@ -49,6 +49,7 @@
             <div class="flex flex-col gap-2">
                 <span class="{{ $heading }}">Contact</span>
                 <a href="mailto:info@compilinglogics.com" class="{{ $body }} transition-colors hover:text-[#DDE1FF]">info@compilinglogics.com</a>
+                <a href="mailto:compiling.logics@gmail.com" class="{{ $body }} transition-colors hover:text-[#DDE1FF]">compiling.logics@gmail.com</a>
                 <span class="{{ $body }} text-[#B8BCCB]">24/7 Global Engineering Desk</span>
             </div>
         </div>

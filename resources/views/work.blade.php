@@ -1,7 +1,8 @@
 @extends('layouts.site')
 
 @section('title', 'Work — Compiling Logics')
-@section('description', 'Live builds by Compiling Logics, from legal directories to SaaS platforms. Browse 14 projects, open each case study or visit the live website.')
+@section('description', 'Live builds by Compiling Logics, from legal directories to SaaS platforms. Browse our case studies or visit the live websites.')
+@section('robots', 'noindex, nofollow')
 @section('landing-chrome', 'true')
 
 @php
@@ -256,14 +257,7 @@
 
 @section('content')
     @php
-        $portfolioProjects = [
-            ['slug' => 'kids-health-club', 'name' => 'Kids Health Club', 'industry' => 'healthcare', 'label' => 'HEALTHCARE', 'metric' => '-64% Wait Time', 'text' => 'An Australian paediatric healthcare directory with live Google Maps integration, helping parents find and book specialists, GPs and telehealth providers.', 'stack' => ['Laravel', 'Maps', 'Healthcare'], 'image' => 'kids-health-club.webp', 'url' => 'https://kidshealthhub.com.au'],
-            ['slug' => 'otelogia', 'name' => 'Otelogia', 'industry' => 'real-estate', 'label' => 'REAL ESTATE', 'metric' => '3.2x Lead Conversion', 'text' => 'A hospitality and property discovery platform blending hotel listings with curated real-estate investment opportunities.', 'stack' => ['Laravel', 'React', 'PostgreSQL'], 'image' => 'otelogia.webp', 'url' => 'https://ottelogia.com'],
-            ['slug' => 'forcoach', 'name' => 'ForCoach', 'industry' => 'hospitality', 'label' => 'HOSPITALITY', 'metric' => '24/7 Operations', 'text' => 'A multi-studio operating system for instructors, with class scheduling, automated earnings and professional invoicing.', 'stack' => ['Flutter', 'Node.js', 'OpenAI'], 'image' => 'forcoach.webp', 'url' => 'https://forcoach.io'],
-            ['slug' => 'droppr-ai', 'name' => 'DropPR.ai', 'industry' => 'fintech', 'label' => 'FINTECH', 'metric' => '-74% Manual Work', 'text' => 'An AI-powered PR platform that turns media inputs into publication-ready releases and distributes them across 1,500+ sites.', 'stack' => ['Python', 'AWS', 'Docker'], 'image' => 'droppr-ai.webp', 'url' => 'https://droppr.ai'],
-            ['slug' => 'pdf-tools', 'name' => 'PDF Tools', 'industry' => 'healthcare', 'label' => 'HEALTHCARE', 'metric' => '99.98% Uptime', 'text' => 'A browser-based PDF suite handling document conversion, compression and editing without backend uploads.', 'stack' => ['React Native', 'Node.js', 'Firebase'], 'image' => 'pdf-tools.webp', 'url' => 'https://www.pdftools.net'],
-            ['slug' => 'jollywitme', 'name' => 'JollyWitMe', 'industry' => 'real-estate', 'label' => 'REAL ESTATE', 'metric' => '24/7 Leasing', 'text' => 'A cloud event ticketing and registration platform built for rapid setup and real-time attendee management.', 'stack' => ['Next.js', 'PostgreSQL', 'OpenAI'], 'image' => 'jollywitme.webp', 'url' => 'https://jollywitme.com'],
-        ];
+        $portfolioProjects = array_values(\App\Support\CaseStudyRepository::all());
     @endphp
 
     <section id="work-overview" class="relative overflow-hidden border-b border-[#2B2F40] bg-black text-white lg:min-h-[711px]">
@@ -291,21 +285,30 @@
             <div class="flex flex-wrap items-end justify-between gap-8">
                 <div class="flex max-w-2xl flex-col gap-3"><span class="font-label text-[11px] tracking-[0.15em] text-eccentric-blue uppercase">PORTFOLIO ARCHIVE</span><h2 class="font-headline text-[28px] leading-[34px] text-black lg:text-[36px] lg:leading-[43px]">Work Engineered for <span class="text-eccentric-blue">Measurable Impact</span></h2></div>
                 <div role="group" aria-label="Filter case studies by industry" class="flex flex-wrap items-center gap-2">
-                    @foreach ([['all', 'All'], ['healthcare', 'Healthcare'], ['real-estate', 'Real Estate'], ['hospitality', 'Hospitality'], ['fintech', 'FinTech']] as [$filter, $label])
-                        <button type="button" data-filter="{{ $filter }}" class="filter-btn rounded-sm border border-[#D5D8E4] bg-white px-4 py-2 font-label text-xs tracking-[0.05em] uppercase transition-colors hover:border-eccentric-blue {{ $filter === 'all' ? 'border-eccentric-blue bg-eccentric-blue text-white' : 'text-black' }}">{{ $label }}</button>
+                    @foreach ([['all', 'All'], ['events', 'Events & Ticketing'], ['ai-saas', 'AI & Automation'], ['saas', 'SaaS & Utilities'], ['healthcare', 'Healthcare'], ['real-estate', 'Real Estate'], ['hospitality', 'Hospitality']] as [$filter, $label])
+                        <button type="button" data-filter="{{ $filter }}" @class([
+                            'filter-btn cursor-pointer rounded-sm border px-4 py-2 font-label text-xs tracking-[0.05em] uppercase transition-colors hover:border-eccentric-blue',
+                            'border-eccentric-blue bg-eccentric-blue text-white' => $filter === 'all',
+                            'border-[#D5D8E4] bg-white text-black' => $filter !== 'all',
+                        ])>{{ $label }}</button>
                     @endforeach
                 </div>
             </div>
 
             <div id="portfolio-grid" class="grid grid-cols-1 items-stretch gap-6 md:grid-cols-2 lg:grid-cols-3">
                 @foreach ($portfolioProjects as $project)
-                    <article data-industry="{{ $project['industry'] }}" class="portfolio-card flex flex-col justify-between gap-6 rounded-sm border border-[#D5D8E4] bg-white p-6 transition-colors hover:border-eccentric-blue">
-                        <div class="flex flex-col gap-4">
-                            <div class="flex items-center justify-between"><span class="font-label text-[11px] tracking-[0.15em] text-eccentric-blue uppercase">{{ $project['label'] }}</span><span class="rounded-sm bg-[#EDF1FF] px-2 py-1 font-label text-xs text-[#002388]">{{ $project['metric'] }}</span></div>
-                            <h3 class="font-headline text-2xl text-black"><a href="{{ route('case-study', $project['slug']) }}" class="transition-colors hover:text-eccentric-blue">{{ $project['name'] }}</a></h3>
-                            <p class="font-body text-sm leading-[21px] text-[#454651]">{{ $project['text'] }}</p>
+                    <article data-industry="{{ $project['industry'] }}" class="portfolio-card group flex flex-col justify-between overflow-hidden rounded-sm border border-[#D5D8E4] bg-white transition-colors hover:border-eccentric-blue">
+                        <a href="{{ route('case-study', $project['slug']) }}" class="block aspect-[16/10] w-full overflow-hidden border-b border-[#D5D8E4] bg-black">
+                            <img src="{{ $versionedAsset($project['image']) }}" alt="{{ $project['name'] }} preview" loading="lazy" class="size-full object-cover object-top transition-transform duration-500 group-hover:scale-[1.03]">
+                        </a>
+                        <div class="flex flex-1 flex-col justify-between gap-6 p-6">
+                            <div class="flex flex-col gap-4">
+                                <div class="flex items-center justify-between gap-2"><span class="font-label text-[11px] tracking-[0.15em] text-eccentric-blue uppercase">{{ $project['label'] }}</span><span class="rounded-sm bg-[#EDF1FF] px-2 py-1 font-label text-xs text-[#002388]">{{ $project['metric'] }}</span></div>
+                                <h3 class="font-headline text-2xl text-black"><a href="{{ route('case-study', $project['slug']) }}" class="transition-colors hover:text-eccentric-blue">{{ $project['name'] }}</a></h3>
+                                <p class="font-body text-sm leading-[21px] text-[#454651]">{{ $project['text'] }}</p>
+                            </div>
+                            <div class="flex flex-col gap-4 border-t border-[#D5D8E4] pt-4"><div class="flex flex-wrap gap-2">@foreach (array_slice($project['stack'], 0, 3) as $technology)<span class="rounded-sm border border-[#D5D8E4] bg-[#F8F9FC] px-2 py-1 font-label text-xs text-black">{{ $technology }}</span>@endforeach</div><a href="{{ route('case-study', $project['slug']) }}" class="inline-flex items-center gap-2 font-label text-xs text-eccentric-blue hover:underline">View Case Study <span class="material-symbols-outlined text-[16px]">arrow_forward</span></a></div>
                         </div>
-                        <div class="flex flex-col gap-4 border-t border-[#D5D8E4] pt-4"><div class="flex flex-wrap gap-2">@foreach ($project['stack'] as $technology)<span class="rounded-sm border border-[#D5D8E4] bg-[#F8F9FC] px-2 py-1 font-label text-xs text-black">{{ $technology }}</span>@endforeach</div><a href="{{ route('case-study', $project['slug']) }}" class="inline-flex items-center gap-2 font-label text-xs text-eccentric-blue hover:underline">View Case Study <span class="material-symbols-outlined text-[16px]">arrow_forward</span></a></div>
                     </article>
                 @endforeach
             </div>

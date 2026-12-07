@@ -105,7 +105,7 @@
         <section id="home" class="relative overflow-hidden border-b border-[#2B2F40] bg-black text-white" aria-labelledby="home-heading">
             {{-- site.js starts the clip after page load (smaller file on phones) so the poster paints first. --}}
             <video class="absolute inset-0 size-full object-cover object-center" poster="{{ asset('images/home/hero-poster.webp') }}" data-src="{{ asset('videos/home/hero.mp4') }}" data-src-mobile="{{ asset('videos/home/hero-mobile.mp4') }}" muted loop playsinline preload="none" aria-hidden="true" data-hero-video></video>
-            <audio src="{{ asset('audio/home.mp3') }}" loop preload="none" data-home-audio></audio>
+            <audio src="{{ asset('audio/home.mp3') }}" autoplay loop preload="auto" data-home-audio></audio>
             <div @class([
                 'pointer-events-none absolute inset-0',
                 'bg-linear-to-b from-black/75 via-[#001A52]/75 to-black/85' => request()->routeIs('home') || request()->routeIs('home3'),
@@ -260,7 +260,7 @@
 
                 <div class="lg:col-span-6">
                     <div class="relative rounded border border-[#D5D8E4] bg-[#F8F9FC] p-2">
-                        <img src="{{ asset('images/about/team.webp') }}" alt="The Compiling Logics team reviewing a build together" width="1200" height="443" loading="lazy" class="h-96 w-full rounded-[2px] object-cover">
+                        <img src="{{ asset('images/home/why-compiling-logics.jpg') }}" alt="Compiling Logics mobile and desktop analytics build" width="1200" height="675" loading="lazy" class="h-96 w-full rounded-[2px] object-cover">
                         <div class="mt-2 flex items-center justify-between rounded-[2px] border border-[#D5D8E4] bg-white p-4">
                             <div class="flex items-center gap-2"><span class="inline-block size-2 bg-eccentric-blue"></span><span class="lp-label-md">Continuous Delivery Pipeline</span></div>
                             <span class="lp-label-md text-eccentric-blue tabular-nums">100% Transparent</span>

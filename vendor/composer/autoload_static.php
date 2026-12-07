@@ -678,6 +678,7 @@ class ComposerStaticInitb9e3668009b4953a43ca97cef012d514
         'App\\Models\\ServiceCategory' => __DIR__ . '/../..' . '/app/Models/ServiceCategory.php',
         'App\\Models\\User' => __DIR__ . '/../..' . '/app/Models/User.php',
         'App\\Providers\\AppServiceProvider' => __DIR__ . '/../..' . '/app/Providers/AppServiceProvider.php',
+        'App\\Rules\\Recaptcha' => __DIR__ . '/../..' . '/app/Rules/Recaptcha.php',
         'App\\Services\\BookingAvailability' => __DIR__ . '/../..' . '/app/Services/BookingAvailability.php',
         'Attribute' => __DIR__ . '/..' . '/symfony/polyfill-php80/Resources/stubs/Attribute.php',
         'Brick\\Math\\BigDecimal' => __DIR__ . '/..' . '/brick/math/src/BigDecimal.php',
