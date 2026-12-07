@@ -54,9 +54,6 @@ if (homeAudio instanceof HTMLAudioElement && homeAudioToggle instanceof HTMLButt
     homeAudio.muted = false;
     homeAudio.volume = 0.3;
 
-    let userPaused = false;
-    let interactionListenersAttached = false;
-
     const updateAudioControl = () => {
         const isPlaying = !homeAudio.paused && !homeAudio.muted;
         homeAudioToggle.setAttribute('aria-pressed', String(isPlaying));
@@ -68,86 +65,37 @@ if (homeAudio instanceof HTMLAudioElement && homeAudioToggle instanceof HTMLButt
         }
     };
 
-    const interactionEvents = ['pointerdown', 'keydown', 'touchstart'];
-
-    const removeInteractionUnlock = () => {
-        if (!interactionListenersAttached) return;
-        interactionListenersAttached = false;
-        interactionEvents.forEach((eventName) => {
-            window.removeEventListener(eventName, handleFirstInteraction, true);
-        });
-    };
-
-    const attemptAutoplay = async () => {
-        if (userPaused || (!homeAudio.paused && !homeAudio.muted)) {
-            removeInteractionUnlock();
-            return true;
-        }
-
-        homeAudio.muted = false;
-        homeAudio.volume = 0.3;
-
-        try {
-            await homeAudio.play();
-            removeInteractionUnlock();
-            updateAudioControl();
-            return true;
-        } catch {
-            homeAudio.muted = true;
-            updateAudioControl();
-            return false;
-        }
-    };
-
-    const handleFirstInteraction = (event) => {
-        if (userPaused || homeAudioToggle.contains(event.target)) {
-            return;
-        }
-        attemptAutoplay();
-    };
-
-    const attachInteractionUnlock = () => {
-        if (interactionListenersAttached || userPaused) return;
-        interactionListenersAttached = true;
-        interactionEvents.forEach((eventName) => {
-            window.addEventListener(eventName, handleFirstInteraction, { capture: true, passive: true });
-        });
-    };
-
     homeAudio.addEventListener('play', updateAudioControl);
     homeAudio.addEventListener('pause', updateAudioControl);
     homeAudio.addEventListener('volumechange', updateAudioControl);
     updateAudioControl();
 
-    const startAudioOnLoad = async () => {
-        const started = await attemptAutoplay();
-        if (!started) {
-            attachInteractionUnlock();
-        }
+    let autoplayTimeout;
+    const scheduleAutoplay = () => {
+        autoplayTimeout = window.setTimeout(() => {
+            homeAudioToggle.click();
+        }, 5000);
     };
 
     if (document.readyState === 'complete') {
-        startAudioOnLoad();
+        scheduleAutoplay();
     } else {
-        startAudioOnLoad();
-        window.addEventListener('load', startAudioOnLoad, { once: true });
+        window.addEventListener('load', scheduleAutoplay, { once: true });
     }
 
     homeAudioToggle.addEventListener('click', async () => {
+        window.clearTimeout(autoplayTimeout);
+
         if (homeAudio.paused || homeAudio.muted) {
-            userPaused = false;
             homeAudio.muted = false;
 
             try {
                 await homeAudio.play();
-                removeInteractionUnlock();
             } catch {
                 homeAudio.muted = true;
                 updateAudioControl();
             }
         } else {
-            userPaused = true;
-            removeInteractionUnlock();
             homeAudio.pause();
             homeAudio.muted = true;
         }
@@ -624,74 +572,3 @@ if (caseStudyModal) {
     });
 }
 
-
-// Home page review slider: arrows, dots, swipe and a gentle autoplay that pauses on hover/focus.
-const reviewSlider = document.querySelector('[data-review-slider]');
-
-if (reviewSlider) {
-    const track = reviewSlider.querySelector('[data-review-track]');
-    const slides = [...reviewSlider.querySelectorAll('[data-review-slide]')];
-    const dots = [...document.querySelectorAll('[data-review-dot]')];
-    const prevButton = document.querySelector('[data-review-prev]');
-    const nextButton = document.querySelector('[data-review-next]');
-    let current = 0;
-    let timer = null;
-
-    const goTo = (index) => {
-        current = (index + slides.length) % slides.length;
-        track.style.transform = `translateX(-${current * 100}%)`;
-
-        slides.forEach((slide, i) => slide.setAttribute('aria-hidden', String(i !== current)));
-        dots.forEach((dot, i) => {
-            const active = i === current;
-            dot.classList.toggle('w-8', active);
-            dot.classList.toggle('bg-eccentric-blue', active);
-            dot.classList.toggle('w-2', !active);
-            dot.classList.toggle('bg-[#D5D8E4]', !active);
-            active ? dot.setAttribute('aria-current', 'true') : dot.removeAttribute('aria-current');
-        });
-    };
-
-    const stop = () => {
-        clearInterval(timer);
-        timer = null;
-    };
-
-    const start = () => {
-        if (prefersReducedMotion || slides.length < 2) {
-            return;
-        }
-
-        stop();
-        timer = setInterval(() => goTo(current + 1), 6000);
-    };
-
-    prevButton?.addEventListener('click', () => { goTo(current - 1); start(); });
-    nextButton?.addEventListener('click', () => { goTo(current + 1); start(); });
-    dots.forEach((dot, i) => dot.addEventListener('click', () => { goTo(i); start(); }));
-
-    reviewSlider.addEventListener('mouseenter', stop);
-    reviewSlider.addEventListener('mouseleave', start);
-    reviewSlider.addEventListener('focusin', stop);
-    reviewSlider.addEventListener('focusout', start);
-
-    let touchStartX = null;
-
-    reviewSlider.addEventListener('touchstart', (event) => { touchStartX = event.touches[0].clientX; stop(); }, { passive: true });
-    reviewSlider.addEventListener('touchend', (event) => {
-        if (touchStartX === null) {
-            return;
-        }
-
-        const deltaX = event.changedTouches[0].clientX - touchStartX;
-
-        if (Math.abs(deltaX) > 40) {
-            goTo(current + (deltaX < 0 ? 1 : -1));
-        }
-
-        touchStartX = null;
-        start();
-    });
-
-    start();
-}

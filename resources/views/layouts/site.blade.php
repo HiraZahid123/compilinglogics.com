@@ -10,9 +10,6 @@
 
         <title>@yield('title', config('app.name', 'Compiling Logics'))</title>
         <meta name="description" content="@yield('description', 'Compiling Logics builds AI agents, workflow automation and custom software that replace manual systems with ones that run themselves.')">
-        @hasSection('robots')
-            <meta name="robots" content="@yield('robots')">
-        @endif
         <link rel="canonical" href="{{ url()->current() }}">
 
         <meta property="og:type" content="website">

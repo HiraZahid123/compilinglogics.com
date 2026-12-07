@@ -106,7 +106,7 @@
             <div class="flex flex-col gap-6 rounded-sm border border-[#D5D8E4] bg-white p-6 lg:p-8">
                 <div class="flex flex-col gap-2"><span class="font-label text-[11px] tracking-[0.15em] text-eccentric-blue uppercase">DIRECT CHANNELS</span><h3 class="font-headline text-2xl text-black">Reach Our Global Desk</h3></div>
                 <div class="flex flex-col gap-4">
-                    @foreach ([['mail', 'PROJECT INQUIRIES', 'info@compilinglogics.com', 'mailto:info@compilinglogics.com'], ['alternate_email', 'DIRECT EMAIL', 'compiling.logics@gmail.com', 'mailto:compiling.logics@gmail.com'], ['public', 'TIMEZONE COVERAGE', 'US · EU · APAC (24/7 Active)', null]] as [$icon, $label, $value, $url])
+                    @foreach ([['mail', 'PROJECT INQUIRIES', 'info@compilinglogics.com', 'mailto:info@compilinglogics.com'], ['shield_lock', 'SECURITY & NDA DESK', 'nda@compilinglogics.com', 'mailto:nda@compilinglogics.com'], ['public', 'TIMEZONE COVERAGE', 'US · EU · APAC (24/7 Active)', null]] as [$icon, $label, $value, $url])
                         <div class="flex items-center gap-4 rounded-sm border border-[#D5D8E4] bg-[#F8F9FC] p-4"><span class="material-symbols-outlined text-[22px] text-eccentric-blue">{{ $icon }}</span><div class="flex flex-col"><span class="font-label text-[11px] tracking-[0.15em] text-[#454651] uppercase">{{ $label }}</span>@if ($url)<a href="{{ $url }}" class="font-title text-lg text-black">{{ $value }}</a>@else<span class="font-title text-lg text-black">{{ $value }}</span>@endif</div></div>
                     @endforeach
                 </div>
