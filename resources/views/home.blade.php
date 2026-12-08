@@ -260,7 +260,7 @@
 
                 <div class="lg:col-span-6">
                     <div class="relative rounded border border-[#D5D8E4] bg-[#F8F9FC] p-2">
-                        <img src="{{ asset('images/about/team.webp') }}" alt="The Compiling Logics team reviewing a build together" width="1200" height="443" loading="lazy" class="h-96 w-full rounded-[2px] object-cover">
+                        <img src="{{ asset('images/home/manufactureing-dashboard.jpeg') }}" alt="AI-powered manufacturing analytics dashboard showing OEE, availability, performance, quality, and downtime insights" width="1264" height="842" loading="lazy" class="h-96 w-full rounded-[2px] object-cover object-center">
                         <div class="mt-2 flex items-center justify-between rounded-[2px] border border-[#D5D8E4] bg-white p-4">
                             <div class="flex items-center gap-2"><span class="inline-block size-2 bg-eccentric-blue"></span><span class="lp-label-md">Continuous Delivery Pipeline</span></div>
                             <span class="lp-label-md text-eccentric-blue tabular-nums">100% Transparent</span>
