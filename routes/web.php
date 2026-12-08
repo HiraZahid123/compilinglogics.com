@@ -18,7 +18,13 @@ Route::get('/work/{slug}', function (string $slug) {
 
     abort_unless($project !== null, 404);
 
-    return view('case-study', [
+    $view = match ($slug) {
+        'forcoach' => 'case-study-forcoach',
+        'kids-health-club' => 'case-study-kids-health-club',
+        default => 'case-study',
+    };
+
+    return view($view, [
         'project' => $project,
         'adjacent' => CaseStudyRepository::adjacent($slug),
     ]);

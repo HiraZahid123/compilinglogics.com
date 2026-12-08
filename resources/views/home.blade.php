@@ -346,7 +346,8 @@
 
                 <div class="grid grid-cols-1 items-stretch gap-6 md:grid-cols-2 lg:grid-cols-4">
                     @foreach ($portfolio as $project)
-                        <article class="flex h-full flex-col justify-between gap-4 rounded border border-[#D5D8E4] bg-white p-6 transition-colors duration-[120ms] hover:border-eccentric-blue">
+                        {{-- TEMP: hide every case study except Kids Health Club & ForCoach. Remove style tomorrow. --}}
+                        <article @if (! in_array($project['name'], ['Kids Health Club', 'ForCoach'], true)) style="display: none;" @endif class="flex h-full flex-col justify-between gap-4 rounded border border-[#D5D8E4] bg-white p-6 transition-colors duration-[120ms] hover:border-eccentric-blue">
                             <div class="flex flex-col gap-2">
                                 <span class="lp-label-sm text-eccentric-blue">{{ $project['category'] }}</span>
                                 <h3 class="lp-title">{{ $project['name'] }}</h3>
