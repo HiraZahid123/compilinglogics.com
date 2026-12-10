@@ -55,10 +55,10 @@
     ];
 
     $portfolio = [
-        ['category' => 'Healthcare', 'name' => 'Kids Health Club', 'text' => 'An Australian paediatric healthcare directory with live Google Maps integration, helping parents find and book specialists, GPs and telehealth providers.', 'stack' => 'Healthcare · Paediatrics · Directory', 'pdf' => 'kids-health-club.pdf', 'url' => 'https://kidshealthhub.com.au'],
-        ['category' => 'Hospitality', 'name' => 'Otelogia', 'text' => 'A hospitality and short-term rental discovery platform blending hotel listings with curated real-estate investment opportunities in one searchable portal.', 'stack' => 'Hospitality · Real Estate · Booking', 'pdf' => 'otelogia.pdf', 'url' => 'https://ottelogia.com'],
-        ['category' => 'AI Automation', 'name' => 'DropPR.ai', 'text' => 'An AI-powered PR automation platform that turns a video, voice note or photo into a publication-ready press release, then distributes it to 1,500+ sites.', 'stack' => 'AI · PR Automation · Media', 'pdf' => 'droppr-ai.pdf', 'url' => 'https://droppr.ai'],
-        ['category' => 'SaaS', 'name' => 'ForCoach', 'text' => 'An operating system for instructors teaching across multiple studios: it tracks classes, calculates earnings automatically and generates professional invoices.', 'stack' => 'SaaS · Scheduling · Invoicing', 'pdf' => 'forcoach.pdf', 'url' => 'https://forcoach.io'],
+        ['slug' => 'kids-health-club', 'category' => 'Healthcare', 'name' => 'Kids Health Club', 'text' => 'An Australian paediatric healthcare directory with live Google Maps integration, helping parents find and book specialists, GPs and telehealth providers.', 'stack' => 'Healthcare · Paediatrics · Directory', 'pdf' => 'kids-health-club.pdf', 'url' => 'https://kidshealthhub.com.au'],
+        ['slug' => 'otelogia', 'category' => 'Hospitality', 'name' => 'Otelogia', 'text' => 'A hospitality and short-term rental discovery platform blending hotel listings with curated real-estate investment opportunities in one searchable portal.', 'stack' => 'Hospitality · Real Estate · Booking', 'pdf' => 'otelogia.pdf', 'url' => 'https://ottelogia.com'],
+        ['slug' => 'droppr-ai', 'category' => 'AI Automation', 'name' => 'DropPR.ai', 'text' => 'An AI-powered PR automation platform that turns a video, voice note or photo into a publication-ready press release, then distributes it to 1,500+ sites.', 'stack' => 'AI · PR Automation · Media', 'pdf' => 'droppr-ai.pdf', 'url' => 'https://droppr.ai'],
+        ['slug' => 'forcoach', 'category' => 'SaaS', 'name' => 'ForCoach', 'text' => 'An operating system for instructors teaching across multiple studios: it tracks classes, calculates earnings automatically and generates professional invoices.', 'stack' => 'SaaS · Scheduling · Invoicing', 'pdf' => 'forcoach.pdf', 'url' => 'https://forcoach.io'],
     ];
 
     $portfolio = array_map(fn (array $project): array => [
@@ -356,9 +356,7 @@
                             <footer class="flex flex-col gap-2 border-t border-[#D5D8E4] pt-4">
                                 <span class="lp-label-md text-[#454651]">{{ $project['stack'] }}</span>
                                 <div class="flex flex-wrap items-center gap-x-4 gap-y-1">
-                                    @if ($project['pdf_url'])
-                                        <button type="button" class="lp-label-md inline-flex cursor-pointer items-center gap-1 text-eccentric-blue hover:underline" data-case-study-trigger data-project-name="{{ $project['name'] }}" data-pdf-url="{{ $project['pdf_url'] }}">View Case Study <x-landing-icon name="arrow_forward" class="size-4 shrink-0" /></button>
-                                    @endif
+                                    <a href="{{ route('case-study', $project['slug']) }}" class="lp-label-md inline-flex items-center gap-1 text-eccentric-blue hover:underline">View Case Study <x-landing-icon name="arrow_forward" class="size-4 shrink-0" /></a
                                     <a href="{{ $project['url'] }}" target="_blank" rel="noopener" class="lp-label-md inline-flex items-center gap-1 text-black hover:text-eccentric-blue">Visit Web <x-landing-icon name="arrow_outward" class="size-4 shrink-0" /></a>
                                 </div>
                             </footer>
